@@ -1,0 +1,7 @@
+# Nmap 7.991 scan initiated Tue Dec  1 03:37:09 2026 as: /usr/lib/nmap/nmap --privileged -sn -oN sweep.txt 172.17.0.0/24
+Nmap scan report for 172.17.0.2
+Host is up (0.000042s latency).
+MAC Address: 42:FF:90:1D:CB:BA (Unknown)
+Nmap scan report for 172.17.0.1
+Host is up.
+# Nmap done at Tue Dec  1 03:37:12 2026 -- 256 IP addresses (2 hosts up) scanned in 3.31 seconds

@@ -1,0 +1,63 @@
+# Nmap 7.991 scan initiated Tue Dec  1 03:40:32 2026 as: /usr/lib/nmap/nmap --privileged -sV --top-ports 1000 -oN top1000.txt 172.17.0.2
+Nmap scan report for 172.17.0.2
+Host is up (0.0000040s latency).
+Not shown: 981 closed tcp ports (reset)
+PORT     STATE SERVICE     VERSION
+21/tcp   open  ftp         vsftpd 2.3.4
+22/tcp   open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+23/tcp   open  telnet      Linux telnetd
+25/tcp   open  smtp        Postfix smtpd
+80/tcp   open  http        Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+111/tcp  open  rpcbind     2 (RPC #100000)
+139/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+445/tcp  open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+512/tcp  open  exec        netkit-rsh rexecd
+513/tcp  open  login
+514/tcp  open  tcpwrapped
+1099/tcp open  java-rmi    GNU Classpath grmiregistry
+1524/tcp open  ingreslock?
+2121/tcp open  ftp         ProFTPD 1.3.1
+3306/tcp open  mysql       MySQL 5.0.51a-3ubuntu5
+5432/tcp open  postgresql  PostgreSQL DB 8.3.0 - 8.3.7
+6667/tcp open  irc         UnrealIRCd
+8009/tcp open  ajp13       Apache Jserv (Protocol v1.3)
+8180/tcp open  http        Apache Tomcat/Coyote JSP engine 1.1
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port1524-TCP:V=7.991%I=7%D=12/1%Time=6B0E8807%P=x86_64-pc-linux-gnu%r(N
+SF:ULL,2A,"\x1b\]0;@de447384886d:\x20/\x07root@de447384886d:/#\x20")%r(Gen
+SF:ericLines,D6,"\x1b\]0;@de447384886d:\x20/\x07root@de447384886d:/#\x20\n
+SF:\x1b\]0;@de447384886d:\x20/\x07root@de447384886d:/#\x20\n\x1b\]0;@de447
+SF:384886d:\x20/\x07root@de447384886d:/#\x20\n\x1b\]0;@de447384886d:\x20/\
+SF:x07root@de447384886d:/#\x20\n\x1b\]0;@de447384886d:\x20/\x07root@de4473
+SF:84886d:/#\x20")%r(GetRequest,507,"\x1b\]0;@de447384886d:\x20/\x07root@d
+SF:e447384886d:/#\x20GET\x20/\x20HTTP/1\.0\n<HTML>\n<HEAD>\n<TITLE>Directo
+SF:ry\x20/</TITLE>\n<BASE\x20HREF=\"file:/\">\n</HEAD>\n<BODY>\n<H1>Direct
+SF:ory\x20listing\x20of\x20/</H1>\n<UL>\n<LI><A\x20HREF=\"\./\">\./</A>\n<
+SF:LI><A\x20HREF=\"\.\./\">\.\./</A>\n<LI><A\x20HREF=\"\.dockerenv\">\.doc
+SF:kerenv</A>\n<LI><A\x20HREF=\"bin/\">bin/</A>\n<LI><A\x20HREF=\"boot/\">
+SF:boot/</A>\n<LI><A\x20HREF=\"cdrom/\">cdrom/</A>\n<LI><A\x20HREF=\"core\
+SF:">core</A>\n<LI><A\x20HREF=\"dev/\">dev/</A>\n<LI><A\x20HREF=\"etc/\">e
+SF:tc/</A>\n<LI><A\x20HREF=\"home/\">home/</A>\n<LI><A\x20HREF=\"initrd/\"
+SF:>initrd/</A>\n<LI><A\x20HREF=\"initrd\.img\">initrd\.img</A>\n<LI><A\x2
+SF:0HREF=\"lib/\">lib/</A>\n<LI><A\x20HREF=\"lost%2Bfound/\">lost\+found/<
+SF:/A>\n<LI><A\x20HREF=\"media/\">media/</A>\n<LI><A\x20HREF=\"mnt/\">mnt/
+SF:</A>\n<LI><A\x20HREF=\"nohup\.out\">nohup\.out</A>\n<LI><A\x20HREF=\"op
+SF:t/\">opt/</A>\n<LI><A\x20HREF=\"proc/\">proc/</A>\n<LI><A\x20HREF=\"roo
+SF:t/\">root/</A>\n<LI><A\x20HREF=\"sbin/\">sbin/</A>\n<LI><A\x20HREF=\"sr
+SF:v/\">srv/</A>\n<LI><A\x20HREF=\"sys/\">sys/</A>\n<LI><A\x20HREF=\"tmp/"
+SF:)%r(HTTPOptions,109,"\x1b\]0;@de447384886d:\x20/\x07root@de447384886d:/
+SF:#\x20OPTIONS\x20/\x20HTTP/1\.0\nbash:\x20OPTIONS:\x20command\x20not\x20
+SF:found\n\x1b\]0;@de447384886d:\x20/\x07root@de447384886d:/#\x20\n\x1b\]0
+SF:;@de447384886d:\x20/\x07root@de447384886d:/#\x20\n\x1b\]0;@de447384886d
+SF::\x20/\x07root@de447384886d:/#\x20\n\x1b\]0;@de447384886d:\x20/\x07root
+SF:@de447384886d:/#\x20")%r(RTSPRequest,109,"\x1b\]0;@de447384886d:\x20/\x
+SF:07root@de447384886d:/#\x20OPTIONS\x20/\x20RTSP/1\.0\nbash:\x20OPTIONS:\
+SF:x20command\x20not\x20found\n\x1b\]0;@de447384886d:\x20/\x07root@de44738
+SF:4886d:/#\x20\n\x1b\]0;@de447384886d:\x20/\x07root@de447384886d:/#\x20\n
+SF:\x1b\]0;@de447384886d:\x20/\x07root@de447384886d:/#\x20\n\x1b\]0;@de447
+SF:384886d:\x20/\x07root@de447384886d:/#\x20");
+MAC Address: 42:FF:90:1D:CB:BA (Unknown)
+Service Info: Hosts:  metasploitable.localdomain, irc.Metasploitable.LAN; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Tue Dec  1 03:43:06 2026 -- 1 IP address (1 host up) scanned in 154.34 seconds
