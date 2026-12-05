@@ -5,3 +5,7 @@
 - Exclusion: TCP ports above 32767 are excluded. The container opens one random high port each time it starts, so including it would make results differ between restarts.
 - Limitation: any genuine service above port 32767 would also be ignored. The reason this is acceptable here is that the target's intended services all use lower ports.
 - Raw (unfiltered) lists are kept in ground_truth_all.txt and nmap_full_ports.txt.
+
+## Update: ground truth is measured per session
+
+On 2026-12-05 the container's state differed from the first measurement: port 80 was no longer listening after a restart (22 ports became 21). The ground truth is therefore measured from inside the container at the start of each experiment session and saved with that session's results. The first measurement is kept as `ground_truth_session1.txt`. Baseline scans are re-run in the same session as the agent runs so that comparisons use the same state.
