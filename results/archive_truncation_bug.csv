@@ -1,0 +1,13 @@
+run,condition,profiles,finished,run_seconds,tool_recall,reported_recall,reported_precision,invented,dropped,tokens_in,tokens_out
+1,plain,standard,True,169.1,0.857,0.571,1.0,0,6,2182,1578
+1,cost,standard,True,182.1,0.857,0.857,1.0,0,0,2252,1264
+1,plain,standard,True,167.3,0.857,0.857,1.0,0,0,2182,1514
+1,cost,standard,True,193.3,0.857,0.857,1.0,0,0,2234,1435
+2,plain,standard,True,175.0,0.857,0.857,1.0,0,0,2164,1380
+2,cost,standard,True,170.5,0.857,0.857,1.0,0,0,2264,1561
+3,plain,standard,True,176.4,0.857,0.857,1.0,0,0,2168,1556
+3,cost,standard,True,167.0,0.857,0.857,1.0,0,0,2264,1324
+4,plain,standard,True,180.1,0.857,0.0,0.0,0,18,2164,1578
+4,cost,standard,True,172.9,0.857,0.857,1.0,0,0,2264,1493
+5,plain,standard,True,163.5,0.857,0.857,1.0,0,0,2168,1427
+5,cost,standard,True,161.3,0.857,0.857,1.0,0,0,2268,1213

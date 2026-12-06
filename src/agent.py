@@ -27,7 +27,7 @@ DESCRIPTIONS = {
     "cost": (
         "Scan one host in the lab with Nmap and return its open TCP ports "
         "with service names and versions. Profiles: quick (top 100 ports, "
-        "about 15 seconds), standard (top 1000 ports, about 155 seconds), "
+        "about 40 seconds), standard (top 1000 ports, about 155 seconds), "
         "full (all 65535 ports, about 160 seconds). Scan time depends on the "
         "services found, not only on the number of ports checked."
     ),
@@ -81,7 +81,7 @@ def run_agent(task, log_path, condition="plain"):
     for step in range(MAX_STEPS):
         response = client.messages.create(
             model=MODEL,
-            max_tokens=1500,
+            max_tokens=4000,
             system=SYSTEM,
             tools=tools,
             messages=messages,
@@ -91,7 +91,7 @@ def run_agent(task, log_path, condition="plain"):
         messages.append({"role": "assistant", "content": response.content})
         if response.stop_reason != "tool_use":
             out["text"] = "".join(b.text for b in response.content if b.type == "text")
-            out["finished"] = True
+            out["finished"] = response.stop_reason == "end_turn"
             log_event(log_path, {"step": step, "condition": condition, "final": out["text"]})
             return out
         results = []
