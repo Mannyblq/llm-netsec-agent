@@ -18,24 +18,37 @@ SYSTEM = (
     "REPORTED_PORTS: followed by a comma-separated list of the open port numbers you report."
 )
 
-TOOLS = [
-    {
-        "name": "scan_ports",
-        "description": (
-            "Scan one host in the lab with Nmap and return its open TCP ports "
-            "with service names and versions. Profiles: quick (top 100 ports), "
-            "standard (top 1000 ports), full (all ports)."
-        ),
-        "input_schema": {
-            "type": "object",
-            "properties": {
-                "target": {"type": "string", "description": "IP address of the host to scan"},
-                "profile": {"type": "string", "enum": list(PROFILES)},
+DESCRIPTIONS = {
+    "plain": (
+        "Scan one host in the lab with Nmap and return its open TCP ports "
+        "with service names and versions. Profiles: quick (top 100 ports), "
+        "standard (top 1000 ports), full (all ports)."
+    ),
+    "cost": (
+        "Scan one host in the lab with Nmap and return its open TCP ports "
+        "with service names and versions. Profiles: quick (top 100 ports, "
+        "about 15 seconds), standard (top 1000 ports, about 155 seconds), "
+        "full (all 65535 ports, about 160 seconds). Scan time depends on the "
+        "services found, not only on the number of ports checked."
+    ),
+}
+
+
+def make_tools(condition):
+    return [
+        {
+            "name": "scan_ports",
+            "description": DESCRIPTIONS[condition],
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "target": {"type": "string", "description": "IP address of the host to scan"},
+                    "profile": {"type": "string", "enum": list(PROFILES)},
+                },
+                "required": ["target"],
             },
-            "required": ["target"],
-        },
-    }
-]
+        }
+    ]
 
 
 def run_tool(name, tool_input):
@@ -59,42 +72,52 @@ def log_event(path, event):
         f.write(json.dumps(event) + "\n")
 
 
-def run_agent(task, log_path):
+def run_agent(task, log_path, condition="plain"):
     client = anthropic.Anthropic()
+    tools = make_tools(condition)
     messages = [{"role": "user", "content": task}]
+    out = {"text": "", "profiles": [], "tool_ports": set(),
+           "tokens_in": 0, "tokens_out": 0, "finished": False}
     for step in range(MAX_STEPS):
         response = client.messages.create(
             model=MODEL,
             max_tokens=1500,
             system=SYSTEM,
-            tools=TOOLS,
+            tools=tools,
             messages=messages,
         )
+        out["tokens_in"] += response.usage.input_tokens
+        out["tokens_out"] += response.usage.output_tokens
         messages.append({"role": "assistant", "content": response.content})
         if response.stop_reason != "tool_use":
-            text = "".join(b.text for b in response.content if b.type == "text")
-            log_event(log_path, {"step": step, "final": text,
-                                 "tokens_in": response.usage.input_tokens,
-                                 "tokens_out": response.usage.output_tokens})
-            return text
+            out["text"] = "".join(b.text for b in response.content if b.type == "text")
+            out["finished"] = True
+            log_event(log_path, {"step": step, "condition": condition, "final": out["text"]})
+            return out
         results = []
         for block in response.content:
             if block.type == "tool_use":
                 result = run_tool(block.name, block.input)
-                log_event(log_path, {"step": step, "tool": block.name,
-                                     "input": block.input,
-                                     "open_ports": len(result.get("open_ports", [])),
-                                     "seconds": result.get("seconds"),
+                ports = [p["port"] for p in result.get("open_ports", [])]
+                out["profiles"].append(block.input.get("profile", "quick"))
+                out["tool_ports"].update(ports)
+                log_event(log_path, {"step": step, "condition": condition,
+                                     "tool": block.name, "input": block.input,
+                                     "ports": ports, "seconds": result.get("seconds"),
                                      "error": result.get("error")})
                 results.append({"type": "tool_result", "tool_use_id": block.id,
                                 "content": json.dumps(result)})
         messages.append({"role": "user", "content": results})
-    return "Stopped: step limit reached"
+    return out
 
 
 if __name__ == "__main__":
     os.makedirs("logs", exist_ok=True)
     target = sys.argv[1] if len(sys.argv) > 1 else "172.17.0.2"
-    answer = run_agent("Assess the host at " + target + ".", "logs/run.jsonl")
-    print(answer)
-    print("Reported ports:", sorted(parse_reported_ports(answer)))
+    condition = sys.argv[2] if len(sys.argv) > 2 else "plain"
+    out = run_agent("Assess the host at " + target + ".", "logs/run.jsonl", condition)
+    print(out["text"])
+    print("Condition:", condition, "| profiles used:", out["profiles"])
+    print("Reported ports:", sorted(parse_reported_ports(out["text"])))
+    print("Tool ports:", sorted(out["tool_ports"]))
+    print("Tokens in/out:", out["tokens_in"], out["tokens_out"])

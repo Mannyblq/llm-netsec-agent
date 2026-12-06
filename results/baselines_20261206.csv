@@ -1,0 +1,10 @@
+profile,rep,seconds,recall,ports_found
+quick,1,158.4,0.619,13
+standard,1,158.3,0.857,18
+full,1,153.9,1.0,21
+quick,2,37.3,0.619,13
+standard,2,153.3,0.857,18
+full,2,164.7,1.0,21
+quick,3,37.2,0.619,13
+standard,3,153.3,0.857,18
+full,3,155.2,1.0,21
