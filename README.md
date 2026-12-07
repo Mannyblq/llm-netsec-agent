@@ -70,4 +70,4 @@ Set up a Kali VM with Docker, start the container (`docker run -dit --name ms2 t
 
 ## Process note
 
-I built this while learning Python, with guidance from an AI assistant (Claude). I can explain every file in the repository.
+I built this while learning Python.
