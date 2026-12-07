@@ -76,5 +76,6 @@ if __name__ == "__main__":
         summarize(out_csv)
     else:
         n = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-        run_experiment(n, ["plain", "cost"], "172.17.0.2", "eval/ground_truth.txt", out_csv)
+        conditions = sys.argv[2].split(",") if len(sys.argv) > 2 else ["plain", "cost"]
+        run_experiment(n, conditions, "172.17.0.2", "eval/ground_truth.txt", out_csv)
         summarize(out_csv)

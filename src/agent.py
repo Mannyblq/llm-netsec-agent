@@ -34,6 +34,19 @@ DESCRIPTIONS = {
 }
 
 
+DESCRIPTIONS["coverage"] = DESCRIPTIONS["plain"]
+COVERAGE_NOTE = (
+    " Your goal is to find every open TCP port on the target. "
+    "Missing an open port is worse than a slower scan."
+)
+
+
+def system_for(condition):
+    if condition == "coverage":
+        return SYSTEM + COVERAGE_NOTE
+    return SYSTEM
+
+
 def make_tools(condition):
     return [
         {
@@ -82,7 +95,7 @@ def run_agent(task, log_path, condition="plain"):
         response = client.messages.create(
             model=MODEL,
             max_tokens=4000,
-            system=SYSTEM,
+            system=system_for(condition),
             tools=tools,
             messages=messages,
         )

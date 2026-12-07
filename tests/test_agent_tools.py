@@ -20,3 +20,26 @@ def test_parse_reported_ports():
 
 def test_missing_line_gives_empty_set():
     assert parse_reported_ports("no list here") == set()
+
+
+from agent import make_tools
+
+
+def test_both_conditions_offer_the_same_profiles():
+    assert make_tools("plain")[0]["input_schema"] == make_tools("cost")[0]["input_schema"]
+
+
+def test_conditions_differ_only_in_description():
+    assert make_tools("plain")[0]["description"] != make_tools("cost")[0]["description"]
+
+
+from agent import system_for
+
+
+def test_coverage_condition_changes_system_prompt_not_tool():
+    assert make_tools("coverage") == make_tools("plain")
+    assert system_for("coverage") != system_for("plain")
+
+
+def test_other_conditions_share_the_base_prompt():
+    assert system_for("plain") == system_for("cost")
